@@ -42,16 +42,22 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         // Header: active mic
         if let current = audioManager.currentDefaultDevice {
             let isBlocked = preferences.isBlacklisted(uid: current.uid)
-            let title = "Micro actif : \(current.name)"
+            let title = String(localized: "Active mic: \(current.name)", bundle: .module)
             let header = NSMenuItem(title: title, action: nil, keyEquivalent: "")
             header.isEnabled = false
             if isBlocked {
-                header.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill",
-                                       accessibilityDescription: nil)
+                header.image = NSImage(
+                    systemSymbolName: "exclamationmark.triangle.fill",
+                    accessibilityDescription: nil
+                )
             }
             menu.addItem(header)
         } else {
-            let header = NSMenuItem(title: "Aucun micro détecté", action: nil, keyEquivalent: "")
+            let header = NSMenuItem(
+                title: String(localized: "No mic detected", bundle: .module),
+                action: nil,
+                keyEquivalent: ""
+            )
             header.isEnabled = false
             menu.addItem(header)
         }
@@ -59,7 +65,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(.separator())
 
         addSection(
-            title: "Autorisés",
+            title: String(localized: "Allowed", bundle: .module),
             devices: audioManager.allowedDevices,
             menu: menu
         )
@@ -67,13 +73,17 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         let blocked = audioManager.blacklistedConnectedDevices
         if !blocked.isEmpty {
             menu.addItem(.separator())
-            addSection(title: "Blacklistés", devices: blocked, menu: menu)
+            addSection(
+                title: String(localized: "Blacklisted", bundle: .module),
+                devices: blocked,
+                menu: menu
+            )
         }
 
         menu.addItem(.separator())
 
         let protectionItem = NSMenuItem(
-            title: "Protection automatique",
+            title: String(localized: "Automatic protection", bundle: .module),
             action: #selector(toggleProtection),
             keyEquivalent: ""
         )
@@ -82,7 +92,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(protectionItem)
 
         let refreshItem = NSMenuItem(
-            title: "Rafraîchir",
+            title: String(localized: "Refresh", bundle: .module),
             action: #selector(refresh),
             keyEquivalent: "r"
         )
@@ -90,7 +100,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(refreshItem)
 
         let prefsItem = NSMenuItem(
-            title: "Préférences…",
+            title: String(localized: "Preferences…", bundle: .module),
             action: #selector(openPreferences),
             keyEquivalent: ","
         )
@@ -100,7 +110,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(.separator())
 
         let quitItem = NSMenuItem(
-            title: "Quitter MicGuard",
+            title: String(localized: "Quit MicGuard", bundle: .module),
             action: #selector(quit),
             keyEquivalent: "q"
         )
@@ -114,7 +124,11 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.addItem(header)
 
         if devices.isEmpty {
-            let empty = NSMenuItem(title: "   (aucun)", action: nil, keyEquivalent: "")
+            let empty = NSMenuItem(
+                title: String(localized: "   (none)", bundle: .module),
+                action: nil,
+                keyEquivalent: ""
+            )
             empty.isEnabled = false
             menu.addItem(empty)
             return
@@ -131,13 +145,13 @@ final class MenuBarController: NSObject, NSMenuDelegate {
             item.target = self
             item.device = device
             item.state = (device.uid == currentUID) ? .on : .off
-            item.toolTip = "Transport : \(device.transportLabel)"
+            item.toolTip = String(localized: "Transport: \(device.transportLabel)", bundle: .module)
             menu.addItem(item)
 
             // Alternate (Option-held): toggle blacklist
             let altTitle = preferences.isBlacklisted(uid: device.uid)
-                ? "   \(device.name) — retirer de la blacklist"
-                : "   \(device.name) — ajouter à la blacklist"
+                ? String(localized: "   \(device.name) — remove from blacklist", bundle: .module)
+                : String(localized: "   \(device.name) — add to blacklist", bundle: .module)
             let alt = DeviceMenuItem(
                 title: altTitle,
                 action: #selector(toggleBlacklist(_:)),
@@ -161,7 +175,6 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     @objc private func toggleBlacklist(_ sender: DeviceMenuItem) {
         guard let device = sender.device else { return }
         preferences.toggleBlacklist(uid: device.uid)
-        // Re-evaluate: if we just blacklisted the current default, the manager will switch away.
         audioManager.evaluateProtection()
     }
 
@@ -183,7 +196,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         let view = PreferencesView(audioManager: audioManager, preferences: preferences)
         let host = NSHostingController(rootView: view)
         let window = NSWindow(contentViewController: host)
-        window.title = "Préférences MicGuard"
+        window.title = String(localized: "MicGuard Preferences", bundle: .module)
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         window.setContentSize(NSSize(width: 580, height: 520))
         window.isReleasedWhenClosed = false

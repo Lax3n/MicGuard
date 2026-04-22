@@ -1,2 +1,30 @@
-/.build
-/.claude
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
+*.xcodeproj
+.swiftpm/
+
+# Bundled app output
+build/
+*.app
+
+# Xcode
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json

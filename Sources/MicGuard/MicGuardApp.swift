@@ -8,7 +8,6 @@ struct MicGuardApp: App {
 
     var body: some Scene {
         // App runs as an accessory (menu bar only), so no visible scenes are needed.
-        // A Settings scene is intentionally omitted; preferences are shown via the menu bar.
         Settings { EmptyView() }
     }
 }
@@ -45,7 +44,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        // Menu bar app: nothing to do here.
         return false
     }
 
@@ -54,7 +52,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     private func postSwitchNotification(from: AudioDevice, to: AudioDevice) {
         let content = UNMutableNotificationContent()
         content.title = "MicGuard"
-        content.body = "Micro \(from.name) ignoré → basculé vers \(to.name)"
+        content.body = String(
+            localized: "Mic \(from.name) ignored → switched to \(to.name)",
+            bundle: .module
+        )
         content.sound = nil
         let request = UNNotificationRequest(
             identifier: UUID().uuidString,
@@ -80,15 +81,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             audioManager.evaluateProtection()
             return
         }
+        let intro = String(
+            localized: "MicGuard can automatically blacklist the following mics so the system won't set them as default input:",
+            bundle: .module
+        )
+        let list = candidates
+            .map { "• \($0.name) (\($0.transportLabel))" }
+            .joined(separator: "\n")
         let alert = NSAlert()
-        alert.messageText = "Blacklister les micros Bluetooth détectés ?"
-        alert.informativeText = "MicGuard peut blacklister automatiquement les micros suivants "
-            + "afin que le système n'en fasse pas son entrée par défaut :\n\n"
-            + candidates.map { "• \($0.name) (\($0.transportLabel))" }.joined(separator: "\n")
-        alert.addButton(withTitle: "Blacklister")
-        alert.addButton(withTitle: "Plus tard")
-        let response = alert.runModal()
-        if response == .alertFirstButtonReturn {
+        alert.messageText = String(localized: "Blacklist detected Bluetooth mics?", bundle: .module)
+        alert.informativeText = "\(intro)\n\n\(list)"
+        alert.addButton(withTitle: String(localized: "Blacklist", bundle: .module))
+        alert.addButton(withTitle: String(localized: "Later", bundle: .module))
+        if alert.runModal() == .alertFirstButtonReturn {
             for device in candidates {
                 preferences.setBlacklisted(true, uid: device.uid)
             }

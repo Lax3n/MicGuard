@@ -26,21 +26,23 @@ struct AudioDevice: Identifiable, Hashable {
     }
 
     var transportLabel: String {
-        guard let t = transportType else { return "Inconnu" }
+        guard let t = transportType else {
+            return String(localized: "Unknown", bundle: .module)
+        }
         switch t {
-        case kAudioDeviceTransportTypeBuiltIn:      return "Intégré"
-        case kAudioDeviceTransportTypeUSB:          return "USB"
-        case kAudioDeviceTransportTypeBluetooth:    return "Bluetooth"
-        case kAudioDeviceTransportTypeBluetoothLE:  return "Bluetooth LE"
-        case kAudioDeviceTransportTypeAggregate:    return "Aggregate"
-        case kAudioDeviceTransportTypeVirtual:      return "Virtuel"
-        case kAudioDeviceTransportTypeThunderbolt:  return "Thunderbolt"
-        case kAudioDeviceTransportTypeHDMI:         return "HDMI"
-        case kAudioDeviceTransportTypeDisplayPort:  return "DisplayPort"
-        case kAudioDeviceTransportTypeAirPlay:      return "AirPlay"
-        case kAudioDeviceTransportTypeAVB:          return "AVB"
-        case kAudioDeviceTransportTypeFireWire:     return "FireWire"
-        default:                                    return "Autre"
+        case kAudioDeviceTransportTypeBuiltIn:      return String(localized: "Built-in", bundle: .module)
+        case kAudioDeviceTransportTypeUSB:          return String(localized: "USB", bundle: .module)
+        case kAudioDeviceTransportTypeBluetooth:    return String(localized: "Bluetooth", bundle: .module)
+        case kAudioDeviceTransportTypeBluetoothLE:  return String(localized: "Bluetooth LE", bundle: .module)
+        case kAudioDeviceTransportTypeAggregate:    return String(localized: "Aggregate", bundle: .module)
+        case kAudioDeviceTransportTypeVirtual:      return String(localized: "Virtual", bundle: .module)
+        case kAudioDeviceTransportTypeThunderbolt:  return String(localized: "Thunderbolt", bundle: .module)
+        case kAudioDeviceTransportTypeHDMI:         return String(localized: "HDMI", bundle: .module)
+        case kAudioDeviceTransportTypeDisplayPort:  return String(localized: "DisplayPort", bundle: .module)
+        case kAudioDeviceTransportTypeAirPlay:      return String(localized: "AirPlay", bundle: .module)
+        case kAudioDeviceTransportTypeAVB:          return String(localized: "AVB", bundle: .module)
+        case kAudioDeviceTransportTypeFireWire:     return String(localized: "FireWire", bundle: .module)
+        default:                                    return String(localized: "Other", bundle: .module)
         }
     }
 

@@ -33,8 +33,15 @@ cp "${ROOT}/Resources/Info.plist" "${CONTENTS}/Info.plist"
 # Remplace $(EXECUTABLE_NAME) par le vrai nom d'exécutable
 /usr/libexec/PlistBuddy -c "Set :CFBundleExecutable ${APP_NAME}" "${CONTENTS}/Info.plist"
 
-# Icône (placeholder : on réutilise SF Symbols à l'exécution)
-touch "${RES}/.keep"
+# Copie le sub-bundle SPM qui contient les ressources (ex : les .lproj).
+# Indispensable pour que Bundle.module / String(localized:) trouve les strings.
+BIN_DIR="$(dirname "${BIN_PATH}")"
+SPM_BUNDLE="${BIN_DIR}/${APP_NAME}_${APP_NAME}.bundle"
+if [[ -d "${SPM_BUNDLE}" ]]; then
+  cp -R "${SPM_BUNDLE}" "${RES}/"
+else
+  echo "⚠ sub-bundle SPM introuvable à ${SPM_BUNDLE} — les localisations ne seront pas chargées" >&2
+fi
 
 echo "▶︎ signature ad-hoc avec entitlements"
 codesign --force --deep --sign - \

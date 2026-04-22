@@ -6,35 +6,48 @@ struct PreferencesView: View {
     @Bindable var audioManager: AudioDeviceManager
     @Bindable var preferences: PreferencesStore
 
-    @State private var launchAtLogin: Bool = false
-
     var body: some View {
         Form {
-            Section("Général") {
-                Toggle("Activer la protection automatique", isOn: $preferences.protectionEnabled)
-                Toggle("Lancer au démarrage", isOn: Binding(
+            Section(header: Text("General", bundle: .module)) {
+                Toggle(isOn: $preferences.protectionEnabled) {
+                    Text("Enable automatic protection", bundle: .module)
+                }
+                Toggle(isOn: Binding(
                     get: { preferences.launchAtLogin },
-                    set: { preferences.launchAtLogin = $0; launchAtLogin = $0 }
-                ))
+                    set: { preferences.launchAtLogin = $0 }
+                )) {
+                    Text("Launch at login", bundle: .module)
+                }
             }
 
             Section {
                 HStack(spacing: 12) {
-                    Button("Rafraîchir la liste") { audioManager.refreshDevices() }
-                    Button("Suggérer des micros à blacklister") { runBlacklistSuggestion() }
+                    Button {
+                        audioManager.refreshDevices()
+                    } label: {
+                        Text("Refresh list", bundle: .module)
+                    }
+                    Button {
+                        runBlacklistSuggestion()
+                    } label: {
+                        Text("Suggest mics to blacklist", bundle: .module)
+                    }
                     Spacer()
                     if let preferredUID = preferences.preferredDeviceUID,
                        let name = preferences.knownDevices[preferredUID] {
-                        Label("Préféré : \(name)", systemImage: "star.fill")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Label(
+                            String(localized: "Preferred: \(name)", bundle: .module),
+                            systemImage: "star.fill"
+                        )
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     }
                 }
             }
 
-            Section("Micros détectés (historique)") {
+            Section(header: Text("Detected mics (history)", bundle: .module)) {
                 if knownList.isEmpty {
-                    Text("Aucun micro détecté pour le moment.")
+                    Text("No mic detected yet.", bundle: .module)
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(knownList, id: \.uid) { entry in
@@ -58,34 +71,41 @@ struct PreferencesView: View {
                 Text(entry.name)
                     .font(.body)
                 HStack(spacing: 6) {
-                    Text(entry.isConnected ? "Connecté" : "Non connecté")
+                    Text(entry.isConnected ? "Connected" : "Not connected", bundle: .module)
                     if let transport = entry.transport {
                         Text("•")
                         Text(transport)
                     }
                     if entry.uid == preferences.preferredDeviceUID {
                         Text("•")
-                        Text("préféré").foregroundStyle(Color.accentColor)
+                        Text("preferred", bundle: .module).foregroundStyle(Color.accentColor)
                     }
                     if entry.uid == audioManager.currentDefaultDeviceUID {
                         Text("•")
-                        Text("actif").foregroundStyle(.green)
+                        Text("active", bundle: .module).foregroundStyle(.green)
                     }
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
             }
             Spacer()
-            Toggle("Blacklisté", isOn: Binding(
+            Toggle(isOn: Binding(
                 get: { preferences.isBlacklisted(uid: entry.uid) },
-                set: { preferences.setBlacklisted($0, uid: entry.uid); audioManager.evaluateProtection() }
-            ))
+                set: {
+                    preferences.setBlacklisted($0, uid: entry.uid)
+                    audioManager.evaluateProtection()
+                }
+            )) {
+                Text("Blacklisted", bundle: .module)
+            }
             .toggleStyle(.switch)
             .labelsHidden()
 
             Menu {
-                Button("Oublier ce micro", role: .destructive) {
+                Button(role: .destructive) {
                     preferences.forgetKnownDevice(uid: entry.uid)
+                } label: {
+                    Text("Forget this mic", bundle: .module)
                 }
             } label: {
                 Image(systemName: "ellipsis.circle")
@@ -125,17 +145,22 @@ struct PreferencesView: View {
         let candidates = audioManager.suggestedBlacklistCandidates()
         guard !candidates.isEmpty else {
             let alert = NSAlert()
-            alert.messageText = "Aucune suggestion"
-            alert.informativeText = "MicGuard n'a identifié aucun micro supplémentaire à blacklister."
+            alert.messageText = String(localized: "No suggestion", bundle: .module)
+            alert.informativeText = String(
+                localized: "MicGuard didn't identify any additional mics to blacklist.",
+                bundle: .module
+            )
+            alert.addButton(withTitle: String(localized: "Cancel", bundle: .module))
             alert.runModal()
             return
         }
         let alert = NSAlert()
-        alert.messageText = "Blacklister ces micros ?"
-        alert.informativeText = candidates.map { "• \($0.name) (\($0.transportLabel))" }
+        alert.messageText = String(localized: "Blacklist these mics?", bundle: .module)
+        alert.informativeText = candidates
+            .map { "• \($0.name) (\($0.transportLabel))" }
             .joined(separator: "\n")
-        alert.addButton(withTitle: "Blacklister")
-        alert.addButton(withTitle: "Annuler")
+        alert.addButton(withTitle: String(localized: "Blacklist", bundle: .module))
+        alert.addButton(withTitle: String(localized: "Cancel", bundle: .module))
         if alert.runModal() == .alertFirstButtonReturn {
             for device in candidates {
                 preferences.setBlacklisted(true, uid: device.uid)

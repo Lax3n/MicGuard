@@ -4,19 +4,55 @@
 <dict>
 	<key>files</key>
 	<dict>
-		<key>Resources/.keep</key>
+		<key>Resources/MicGuard_MicGuard.bundle/Info.plist</key>
 		<data>
-		2jmj7l5rSw0yVb/vlWAYkK/YBwk=
+		7g0CDUAAkeHXoZohLhU1fyFxbzA=
 		</data>
+		<key>Resources/MicGuard_MicGuard.bundle/en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			/w4Gk8Je5CU5UvqLzYteGfggULc=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/MicGuard_MicGuard.bundle/fr.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			XUVi/1P6T676p879gEjImkCYCn4=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 	</dict>
 	<key>files2</key>
 	<dict>
-		<key>Resources/.keep</key>
+		<key>Resources/MicGuard_MicGuard.bundle/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+			gKHF1DfWkXCgTGeZFxc9Gf4BGXaoHulXcZK9V4EjKtY=
 			</data>
+		</dict>
+		<key>Resources/MicGuard_MicGuard.bundle/en.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZpmZAqw+YVZqHs2k+i+gL7hffm/VamKELS6e5lySzlU=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/MicGuard_MicGuard.bundle/fr.lproj/Localizable.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PemKqUolFcNqrF9Ph4B7vsOtSFeuZQ1nupmpWlnaYd8=
+			</data>
+			<key>optional</key>
+			<true/>
 		</dict>
 	</dict>
 	<key>rules</key>

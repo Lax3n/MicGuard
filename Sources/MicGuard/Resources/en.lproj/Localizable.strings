@@ -1,0 +1,62 @@
+/* Transport types */
+"Built-in" = "Built-in";
+"USB" = "USB";
+"Bluetooth" = "Bluetooth";
+"Bluetooth LE" = "Bluetooth LE";
+"Aggregate" = "Aggregate";
+"Virtual" = "Virtual";
+"Thunderbolt" = "Thunderbolt";
+"HDMI" = "HDMI";
+"DisplayPort" = "DisplayPort";
+"AirPlay" = "AirPlay";
+"AVB" = "AVB";
+"FireWire" = "FireWire";
+"Other" = "Other";
+"Unknown" = "Unknown";
+
+/* Menu bar */
+"Active mic: %@" = "Active mic: %@";
+"No mic detected" = "No mic detected";
+"Allowed" = "Allowed";
+"Blacklisted" = "Blacklisted";
+"   (none)" = "   (none)";
+"Transport: %@" = "Transport: %@";
+"   %@ — remove from blacklist" = "   %@ — remove from blacklist";
+"   %@ — add to blacklist" = "   %@ — add to blacklist";
+"Automatic protection" = "Automatic protection";
+"Refresh" = "Refresh";
+"Preferences…" = "Preferences…";
+"Quit MicGuard" = "Quit MicGuard";
+
+/* Windows */
+"MicGuard Preferences" = "MicGuard Preferences";
+
+/* Preferences window */
+"General" = "General";
+"Enable automatic protection" = "Enable automatic protection";
+"Launch at login" = "Launch at login";
+"Refresh list" = "Refresh list";
+"Suggest mics to blacklist" = "Suggest mics to blacklist";
+"Preferred: %@" = "Preferred: %@";
+"Detected mics (history)" = "Detected mics (history)";
+"No mic detected yet." = "No mic detected yet.";
+"Connected" = "Connected";
+"Not connected" = "Not connected";
+"preferred" = "preferred";
+"active" = "active";
+"Forget this mic" = "Forget this mic";
+"No suggestion" = "No suggestion";
+"MicGuard didn't identify any additional mics to blacklist." = "MicGuard didn't identify any additional mics to blacklist.";
+"Blacklist these mics?" = "Blacklist these mics?";
+
+/* Alert buttons */
+"Blacklist" = "Blacklist";
+"Cancel" = "Cancel";
+"Later" = "Later";
+
+/* Notifications */
+"Mic %@ ignored → switched to %@" = "Mic %1$@ ignored → switched to %2$@";
+
+/* First-launch alert */
+"Blacklist detected Bluetooth mics?" = "Blacklist detected Bluetooth mics?";
+"MicGuard can automatically blacklist the following mics so the system won't set them as default input:" = "MicGuard can automatically blacklist the following mics so the system won't set them as default input:";

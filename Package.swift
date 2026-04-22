@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "MicGuard",
+    defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     products: [
         .executable(name: "MicGuard", targets: ["MicGuard"])
@@ -10,7 +11,10 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "MicGuard",
-            path: "Sources/MicGuard"
+            path: "Sources/MicGuard",
+            resources: [
+                .process("Resources")
+            ]
         )
     ]
 )

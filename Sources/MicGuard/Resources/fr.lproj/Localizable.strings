@@ -1,0 +1,62 @@
+/* Transport types */
+"Built-in" = "Intégré";
+"USB" = "USB";
+"Bluetooth" = "Bluetooth";
+"Bluetooth LE" = "Bluetooth LE";
+"Aggregate" = "Aggregate";
+"Virtual" = "Virtuel";
+"Thunderbolt" = "Thunderbolt";
+"HDMI" = "HDMI";
+"DisplayPort" = "DisplayPort";
+"AirPlay" = "AirPlay";
+"AVB" = "AVB";
+"FireWire" = "FireWire";
+"Other" = "Autre";
+"Unknown" = "Inconnu";
+
+/* Menu bar */
+"Active mic: %@" = "Micro actif : %@";
+"No mic detected" = "Aucun micro détecté";
+"Allowed" = "Autorisés";
+"Blacklisted" = "Blacklistés";
+"   (none)" = "   (aucun)";
+"Transport: %@" = "Transport : %@";
+"   %@ — remove from blacklist" = "   %@ — retirer de la blacklist";
+"   %@ — add to blacklist" = "   %@ — ajouter à la blacklist";
+"Automatic protection" = "Protection automatique";
+"Refresh" = "Rafraîchir";
+"Preferences…" = "Préférences…";
+"Quit MicGuard" = "Quitter MicGuard";
+
+/* Windows */
+"MicGuard Preferences" = "Préférences MicGuard";
+
+/* Preferences window */
+"General" = "Général";
+"Enable automatic protection" = "Activer la protection automatique";
+"Launch at login" = "Lancer au démarrage";
+"Refresh list" = "Rafraîchir la liste";
+"Suggest mics to blacklist" = "Suggérer des micros à blacklister";
+"Preferred: %@" = "Préféré : %@";
+"Detected mics (history)" = "Micros détectés (historique)";
+"No mic detected yet." = "Aucun micro détecté pour le moment.";
+"Connected" = "Connecté";
+"Not connected" = "Non connecté";
+"preferred" = "préféré";
+"active" = "actif";
+"Forget this mic" = "Oublier ce micro";
+"No suggestion" = "Aucune suggestion";
+"MicGuard didn't identify any additional mics to blacklist." = "MicGuard n'a identifié aucun micro supplémentaire à blacklister.";
+"Blacklist these mics?" = "Blacklister ces micros ?";
+
+/* Alert buttons */
+"Blacklist" = "Blacklister";
+"Cancel" = "Annuler";
+"Later" = "Plus tard";
+
+/* Notifications */
+"Mic %@ ignored → switched to %@" = "Micro %1$@ ignoré → basculé vers %2$@";
+
+/* First-launch alert */
+"Blacklist detected Bluetooth mics?" = "Blacklister les micros Bluetooth détectés ?";
+"MicGuard can automatically blacklist the following mics so the system won't set them as default input:" = "MicGuard peut blacklister automatiquement les micros suivants afin que le système n'en fasse pas son entrée par défaut :";
